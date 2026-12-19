@@ -1,0 +1,22 @@
+<h3>Equipos</h3>
+<input placeholder="Nombre" [(ngModel)]="form.name" />
+<input placeholder="Pais" [(ngModel)]="form.country" />
+<input type="number" min="11" max="22" [(ngModel)]="form.playersQuantity" style="width:70px" />
+<label><input type="checkbox" [(ngModel)]="form.enabled" /> Activo</label>
+<button (click)="save()">{{ editId ? 'Actualizar' : 'Guardar' }}</button>
+<button *ngIf="editId" (click)="clear()">Cancelar</button>
+<p *ngIf="msg" style="color:#a00">{{ msg }}</p>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin-top:10px;width:100%">
+  <tr><th>ID</th><th>Nombre</th><th>Pais</th><th>Jugadores</th><th></th></tr>
+  <tr *ngFor="let t of list">
+    <td>{{ t.id }}</td>
+    <td>{{ t.name }}</td>
+    <td>{{ t.country }}</td>
+    <td>{{ t.playersQuantity }}</td>
+    <td>
+      <button (click)="edit(t)">Editar</button>
+      <button (click)="remove(t.id)">Borrar</button>
+    </td>
+  </tr>
+</table>

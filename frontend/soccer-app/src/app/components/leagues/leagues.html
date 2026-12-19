@@ -1,0 +1,25 @@
+<h3>Ligas</h3>
+<input placeholder="Nombre" [(ngModel)]="form.name" />
+<input placeholder="Pais" [(ngModel)]="form.country" />
+<input type="date" [(ngModel)]="form.startDate" />
+<input type="date" [(ngModel)]="form.endDate" />
+<label><input type="checkbox" [(ngModel)]="form.enabled" /> Activa</label>
+<button (click)="save()">{{ editId ? 'Actualizar' : 'Guardar' }}</button>
+<button *ngIf="editId" (click)="clear()">Cancelar</button>
+<p *ngIf="msg" style="color:#a00">{{ msg }}</p>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin-top:10px;width:100%">
+  <tr><th>ID</th><th>Nombre</th><th>Pais</th><th>Inicio</th><th>Fin</th><th>Activa</th><th></th></tr>
+  <tr *ngFor="let l of list">
+    <td>{{ l.id }}</td>
+    <td>{{ l.name }}</td>
+    <td>{{ l.country }}</td>
+    <td>{{ l.startDate?.slice(0,10) }}</td>
+    <td>{{ l.endDate?.slice(0,10) }}</td>
+    <td>{{ l.enabled ? 'Si' : 'No' }}</td>
+    <td>
+      <button (click)="edit(l)">Editar</button>
+      <button (click)="remove(l.id)">Borrar</button>
+    </td>
+  </tr>
+</table>

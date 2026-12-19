@@ -1,0 +1,105 @@
+@SoccerApi_HostAddress = http://localhost:5012
+
+### Ligas extra
+POST {{SoccerApi_HostAddress}}/api/leagues
+Content-Type: application/json
+
+{
+  "name": "Copa Sierra",
+  "country": "Mexico",
+  "startDate": "2026-02-01",
+  "endDate": "2026-07-31",
+  "enabled": true,
+  "teamIds": []
+}
+
+###
+POST {{SoccerApi_HostAddress}}/api/leagues
+Content-Type: application/json
+
+{
+  "name": "Liga Costa",
+  "country": "Mexico",
+  "startDate": "2026-03-15",
+  "endDate": "2026-11-20",
+  "enabled": true,
+  "teamIds": []
+}
+
+### Equipos (todos entre 11 y 22 jugadores)
+POST {{SoccerApi_HostAddress}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "Deportivo Sur",
+  "country": "Mexico",
+  "playersQuantity": 15,
+  "enabled": true,
+  "leagueIds": [1, 2]
+}
+
+###
+POST {{SoccerApi_HostAddress}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "Real Valle",
+  "country": "Mexico",
+  "playersQuantity": 20,
+  "enabled": true,
+  "leagueIds": [1]
+}
+
+###
+POST {{SoccerApi_HostAddress}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "Union Central",
+  "country": "Mexico",
+  "playersQuantity": 18,
+  "enabled": true,
+  "leagueIds": [2, 3]
+}
+
+###
+POST {{SoccerApi_HostAddress}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "Club Estrella",
+  "country": "Mexico",
+  "playersQuantity": 12,
+  "enabled": true,
+  "leagueIds": [3]
+}
+
+###
+POST {{SoccerApi_HostAddress}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "Halcones FC",
+  "country": "Mexico",
+  "playersQuantity": 22,
+  "enabled": true,
+  "leagueIds": [1, 3]
+}
+
+###
+POST {{SoccerApi_HostAddress}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "Cuervos Unidos",
+  "country": "Mexico",
+  "playersQuantity": 11,
+  "enabled": true,
+  "leagueIds": [2]
+}
+
+### Ver todo
+GET {{SoccerApi_HostAddress}}/api/teams
+
+###
+GET {{SoccerApi_HostAddress}}/api/leagues
